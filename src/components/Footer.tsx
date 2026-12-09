@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { WHATSAPP_URL } from "@/lib/products";
 
-const INSTAGRAM_URL = "https://www.instagram.com/wt_fibras/";
+const INSTAGRAM_URL = "https://www.instagram.com/wtfibras_/";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
