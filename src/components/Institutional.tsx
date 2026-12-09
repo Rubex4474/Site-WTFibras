@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { products } from "@/lib/products";
+import { cn } from "@/lib/utils";
 import { Counter } from "./Counter";
 import { ProductVideoCard } from "./ProductVideoCard";
 
@@ -11,6 +13,36 @@ const fadeUp = {
 };
 
 export function Institutional() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  // Card ativo = o que está mais perto da borda esquerda (posição de snap)
+  const handleScroll = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const padding = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    let closest = 0;
+    let best = Infinity;
+    Array.from(el.children).forEach((child, i) => {
+      const d = Math.abs(
+        (child as HTMLElement).offsetLeft - padding - el.scrollLeft,
+      );
+      if (d < best) {
+        best = d;
+        closest = i;
+      }
+    });
+    setActive(closest);
+  };
+
+  const goTo = (i: number) => {
+    const el = scrollerRef.current;
+    const child = el?.children[i] as HTMLElement | undefined;
+    if (!el || !child) return;
+    const padding = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    el.scrollTo({ left: child.offsetLeft - padding, behavior: "smooth" });
+  };
+
   return (
     <section className="relative overflow-hidden bg-cream py-28 md:py-36">
       <div
@@ -94,23 +126,44 @@ export function Institutional() {
           </motion.div>
         </motion.div>
 
-        {/* Spas enfileirados — vídeo + botão de WhatsApp por modelo */}
+        {/* Spas — no celular, carrossel horizontal com snap (o próximo card
+            fica aparecendo na borda); a partir de sm, grade 2x2 */}
         <motion.div
           id="modelos"
+          ref={scrollerRef}
+          onScroll={handleScroll}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           transition={{ staggerChildren: 0.1 }}
-          className="mx-auto mt-24 grid max-w-4xl scroll-mt-28 grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8"
+          className="relative -mx-6 mt-16 flex scroll-mt-28 scroll-px-6 snap-x snap-mandatory items-start gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-auto sm:mt-24 sm:grid sm:max-w-4xl sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-8"
         >
           {products.map((product) => (
             <ProductVideoCard
               key={product.slug}
               product={product}
               variants={fadeUp}
+              className="w-[80%] shrink-0 snap-start sm:w-auto"
             />
           ))}
         </motion.div>
+
+        {/* indicador de posição do carrossel (só no celular) */}
+        <div className="mt-6 flex justify-center gap-2 sm:hidden">
+          {products.map((product, i) => (
+            <button
+              key={product.slug}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Ver ${product.name}`}
+              aria-current={i === active}
+              className={cn(
+                "h-2 rounded-full transition-all duration-300",
+                i === active ? "w-6 bg-brand" : "w-2 bg-brand-deep/20",
+              )}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

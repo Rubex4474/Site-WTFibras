@@ -91,9 +91,11 @@ const specFields: { label: string; value: (p: Product) => string }[] = [
 export function ProductVideoCard({
   product,
   variants,
+  className,
 }: {
   product: Product;
   variants?: Variants;
+  className?: string;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -104,7 +106,10 @@ export function ProductVideoCard({
       variants={variants}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -6 }}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-brand-deep/10 bg-white/60 p-4"
+      className={cn(
+        "group relative flex flex-col overflow-hidden rounded-3xl border border-brand-deep/10 bg-white/60 p-4",
+        className,
+      )}
     >
       <div
         className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-15"
