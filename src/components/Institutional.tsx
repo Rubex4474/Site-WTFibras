@@ -118,7 +118,7 @@ export function Institutional() {
             className="col-span-2 text-center md:col-span-1"
           >
             <div className="font-display text-5xl italic text-brand md:text-6xl">
-              <Counter to={5} />
+              <Counter to={products.length} />
             </div>
             <p className="mt-2 text-xs uppercase tracking-widest2 text-brand-deep/60">
               Modelos de spa
