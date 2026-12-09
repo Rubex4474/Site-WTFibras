@@ -22,7 +22,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: "WT Fibras | Spas de Hidromassagem",
   description:
-    "Spas de hidromassagem premium com mais de 15 anos de mercado e 3 anos de garantia. Barcelona, Redondo, Quadrado, Copacabana e Itaparica. Fale agora no WhatsApp.",
+    "Spas de hidromassagem premium com mais de 15 anos de mercado e 3 anos de garantia. Barcelona, Quadrado, Copacabana e Itaparica. Fale agora no WhatsApp.",
 };
 
 export default function RootLayout({

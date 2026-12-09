@@ -71,28 +71,8 @@ export const products: Product[] = [
     colorSoft: "#8EC6E8",
     colorDeep: "#0A2540",
   },
-  {
-    slug: "redondo",
-    name: "Spa Redondo",
-    capacity: 4,
-    liters: 800,
-    dimensions: "1,80 x 1,80 x 0,95m",
-    line: "Linha Basic",
-    jets: 8,
-    price: 8497,
-    originalPrice: 9177,
-    installments: 6,
-    tagline: "Conversa em roda",
-    description:
-      "O formato circular reúne todo mundo de frente um para o outro — perfeito para famílias que gostam de compartilhar o momento de água quente sem hierarquia de lugar.",
-    image: "/images/spa-redondo.png",
-    hasRealPhoto: true,
-    video: "/videos/spa-redondo.mp4",
-    videoPoster: "/images/spa-redondo-poster.jpg",
-    color: "#127C82",
-    colorSoft: "#9FE7E2",
-    colorDeep: "#04302F",
-  },
+  // Spa Redondo removido em 2026-12-09: não entra na promoção de pronta
+  // entrega. Fotos/vídeo continuam em public/ caso ele volte.
   {
     slug: "quadrado",
     name: "Spa Quadrado",

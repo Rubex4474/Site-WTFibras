@@ -101,7 +101,7 @@ export function Institutional() {
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
           transition={{ staggerChildren: 0.1 }}
-          className="mx-auto mt-24 grid max-w-4xl scroll-mt-28 grid-cols-1 gap-6 sm:grid-cols-2 lg:max-w-6xl lg:grid-cols-3"
+          className="mx-auto mt-24 grid max-w-4xl scroll-mt-28 grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8"
         >
           {products.map((product) => (
             <ProductVideoCard
