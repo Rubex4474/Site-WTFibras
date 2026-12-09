@@ -95,7 +95,12 @@ export function ProductsScroll() {
   );
 
   return (
-    <section ref={wrapperRef} className="relative" style={{ height: `${N * 100}vh` }}>
+    // Celular: ~65vh de rolagem por spa (mais direto); a partir de sm, 100vh
+    <section
+      ref={wrapperRef}
+      className="relative h-[calc(var(--n)*65vh)] sm:h-[calc(var(--n)*100vh)]"
+      style={{ "--n": N } as React.CSSProperties}
+    >
       <motion.div
         style={{ backgroundColor: bgColor }}
         className="sticky top-0 h-screen w-full overflow-hidden"
@@ -107,14 +112,14 @@ export function ProductsScroll() {
         />
         <div className="noise-overlay" aria-hidden />
 
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 md:px-10">
+        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pt-14 sm:pt-0 md:px-10">
           <span className="mb-3 text-[0.68rem] font-semibold uppercase tracking-widest2 text-cream/50 sm:mb-8">
             Linha WT Fibras
           </span>
 
-          <div className="grid items-center gap-4 sm:gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-12">
+          <div className="grid items-center gap-2 sm:gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-12">
             {/* Coluna de texto — pilha de painéis por produto */}
-            <div className="relative order-2 h-[300px] sm:h-[340px] md:order-1 md:h-[460px]">
+            <div className="relative order-2 h-[290px] sm:h-[340px] md:order-1 md:h-[460px]">
               {products.map((product, i) => {
                 const w = windowFor(i);
                 const opacity = useTransform(
@@ -203,7 +208,7 @@ export function ProductsScroll() {
             </div>
 
             {/* Coluna de imagem — pilha de fotos por produto */}
-            <div className="relative order-1 aspect-square w-[62vw] max-w-[260px] justify-self-center sm:w-full sm:max-w-[560px] md:order-2 md:max-w-[680px] md:justify-self-end">
+            <div className="relative order-1 aspect-square w-[min(78vw,36vh)] max-w-[340px] justify-self-center sm:w-full sm:max-w-[560px] md:order-2 md:max-w-[680px] md:justify-self-end">
               {products.map((product, i) => {
                 const w = windowFor(i);
                 const opacity = useTransform(
