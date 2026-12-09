@@ -113,6 +113,31 @@ export function Hero() {
             </span>
           </motion.h1>
 
+          {/* CTA principal, centralizado abaixo da frase */}
+          <motion.a
+            href="#modelos"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="group mt-8 inline-flex items-center gap-2.5 rounded-full bg-cream px-7 py-3.5 text-base font-semibold text-brand-deep shadow-[0_10px_30px_-10px_rgba(191,227,240,0.6)] transition-transform duration-300 hover:scale-[1.04] active:scale-[0.98] sm:mt-10"
+          >
+            Escolher meu spa
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 4v15m0 0-6-6m6 6 6-6"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </motion.a>
+
           {/* logo, girando em 3D junto com o scroll, abaixo da frase */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

@@ -5,20 +5,6 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-function ArrowDownIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-      <path
-        d="M12 4v15m0 0-6-6m6 6 6-6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export function Navbar() {
   const [solid, setSolid] = useState(false);
 
@@ -55,18 +41,6 @@ export function Navbar() {
             )}
           />
         </div>
-        <a
-          href="#modelos"
-          className={cn(
-            "group relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]",
-            solid
-              ? "bg-brand text-cream"
-              : "bg-cream/15 text-cream backdrop-blur-sm",
-          )}
-        >
-          Escolher meu spa
-          <ArrowDownIcon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" />
-        </a>
       </div>
     </motion.header>
   );
