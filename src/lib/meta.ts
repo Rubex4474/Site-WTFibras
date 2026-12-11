@@ -8,7 +8,13 @@ declare global {
 
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
-export type MetaEventName = "PageView" | "Contact";
+export type MetaEventName = "PageView" | "Contact" | `Lead ${string}`;
+
+// Um evento por spa (ex.: "Lead Copacabana"), para comparar na Meta qual
+// modelo chama mais atenção.
+export function metaLeadEventFor(product: Product): MetaEventName {
+  return `Lead ${product.name.replace("Spa ", "")}`;
+}
 
 function sendToServer(
   name: MetaEventName,
@@ -32,7 +38,9 @@ export function trackMeta(
 ) {
   if (!META_PIXEL_ID) return;
   const eventId = `${Date.now()}.${Math.random().toString(36).slice(2)}`;
-  window.fbq?.("track", name, customData ?? {}, { eventID: eventId });
+  // Nomes que não são padrão da Meta precisam ir por trackCustom
+  const method = name.startsWith("Lead ") ? "trackCustom" : "track";
+  window.fbq?.(method, name, customData ?? {}, { eventID: eventId });
 
   // O cookie _fbp só existe depois que o pixel carrega; no PageView,
   // espera um pouco por ele para a Meta reconhecer melhor o visitante.
@@ -43,15 +51,15 @@ export function trackMeta(
   }
 }
 
+// "Contact" soma todos os cliques no WhatsApp; "Lead <spa>" separa por modelo
 export function trackWhatsappContact(product?: Product) {
-  trackMeta(
-    "Contact",
-    product && {
-      content_name: product.name,
-      content_ids: [product.slug],
-      content_type: "product",
-      value: product.price,
-      currency: "BRL",
-    },
-  );
+  const customData = product && {
+    content_name: product.name,
+    content_ids: [product.slug],
+    content_type: "product",
+    value: product.price,
+    currency: "BRL",
+  };
+  trackMeta("Contact", customData);
+  if (product) trackMeta(metaLeadEventFor(product), customData);
 }

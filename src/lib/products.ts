@@ -50,6 +50,28 @@ export type Product = {
 };
 
 export const products: Product[] = [
+  // Copacabana em primeiro: é o spa principal do anúncio (dez/2026)
+  {
+    slug: "copacabana",
+    name: "Spa Copacabana",
+    capacity: 7,
+    liters: 1750,
+    dimensions: "2,40 x 2,20 x 0,95m",
+    line: "Linha Basic",
+    jets: 20,
+    price: 10897,
+    installments: 6,
+    tagline: "Clima de praia, todo dia",
+    description:
+      "Inspirado no verão carioca. Espaço de sobra para reunir os amigos, jatos distribuídos em toda a extensão e a sensação de estar em um resort particular — sem sair de casa.",
+    image: "/images/spa-copacabana.png",
+    hasRealPhoto: true,
+    video: "/videos/spa-copacabana.mp4",
+    videoPoster: "/images/spa-copacabana-poster.jpg",
+    color: "#0E8F6B",
+    colorSoft: "#8FE8C4",
+    colorDeep: "#053B2E",
+  },
   {
     slug: "barcelona",
     name: "Spa Barcelona",
@@ -94,27 +116,6 @@ export const products: Product[] = [
     color: "#004D7C",
     colorSoft: "#8FCBEA",
     colorDeep: "#022A42",
-  },
-  {
-    slug: "copacabana",
-    name: "Spa Copacabana",
-    capacity: 7,
-    liters: 1750,
-    dimensions: "2,40 x 2,20 x 0,95m",
-    line: "Linha Basic",
-    jets: 20,
-    price: 10897,
-    installments: 6,
-    tagline: "Clima de praia, todo dia",
-    description:
-      "Inspirado no verão carioca. Espaço de sobra para reunir os amigos, jatos distribuídos em toda a extensão e a sensação de estar em um resort particular — sem sair de casa.",
-    image: "/images/spa-copacabana.png",
-    hasRealPhoto: true,
-    video: "/videos/spa-copacabana.mp4",
-    videoPoster: "/images/spa-copacabana-poster.jpg",
-    color: "#0E8F6B",
-    colorSoft: "#8FE8C4",
-    colorDeep: "#053B2E",
   },
   {
     slug: "itaparica",

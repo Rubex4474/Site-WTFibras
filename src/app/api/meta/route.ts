@@ -1,8 +1,13 @@
 import { after, NextResponse, type NextRequest } from "next/server";
+import { metaLeadEventFor } from "@/lib/meta";
 import { products } from "@/lib/products";
 
 const GRAPH_VERSION = "v24.0";
-const ALLOWED_EVENTS = new Set(["PageView", "Contact"]);
+const ALLOWED_EVENTS = new Set<string>([
+  "PageView",
+  "Contact",
+  ...products.map(metaLeadEventFor),
+]);
 
 // API de Conversões da Meta. O token fica só aqui no servidor
 // (META_CAPI_TOKEN na Vercel), nunca vai para o navegador.
