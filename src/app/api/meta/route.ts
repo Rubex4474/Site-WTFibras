@@ -1,11 +1,11 @@
 import { after, NextResponse, type NextRequest } from "next/server";
-import { metaLeadEventFor } from "@/lib/meta";
+import { META_WHATSAPP_EVENT, metaLeadEventFor } from "@/lib/meta";
 import { products } from "@/lib/products";
 
 const GRAPH_VERSION = "v24.0";
 const ALLOWED_EVENTS = new Set<string>([
   "PageView",
-  "Contact",
+  META_WHATSAPP_EVENT,
   ...products.map(metaLeadEventFor),
 ]);
 
