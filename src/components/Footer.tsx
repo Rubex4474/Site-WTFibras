@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { WHATSAPP_URL } from "@/lib/products";
+import { FooterWhatsAppLink } from "./FooterWhatsAppLink";
 
 const INSTAGRAM_URL = "https://www.instagram.com/wtfibras_/";
 
@@ -43,14 +43,7 @@ export function Footer() {
         <p className="max-w-xl text-sm leading-relaxed">
           Para informações sobre prazos, custos e condições de entrega, fale
           com nossos consultores pelo número{" "}
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whitespace-nowrap font-semibold text-cream underline-offset-4 hover:underline"
-          >
-            (11) 96142-5394
-          </a>
+          <FooterWhatsAppLink />
           .
         </p>
 

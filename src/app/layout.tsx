@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import Script from "next/script";
+import { MetaPixel } from "@/components/MetaPixel";
 import "./globals.css";
 
 const GA_ID = "G-RV8N5N0W6Y";
@@ -32,6 +33,8 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${fraunces.variable} ${manrope.variable}`}>
       <body className="font-body antialiased bg-cream text-brand-deep">
         {children}
+
+        <MetaPixel />
 
         {/* Google Analytics (gtag.js) */}
         <Script
