@@ -6,7 +6,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import {
   products,
   formatPrice,
-  installmentPriceFor,
   includedItemsFor,
   FREE_SHIPPING_STATES_LABEL,
 } from "@/lib/products";
@@ -162,16 +161,27 @@ export function ProductsScroll() {
                           {formatPrice(product.originalPrice)}
                         </span>
                       )}
+                      {product.cashPrice && (
+                        <span className="text-[0.65rem] font-semibold uppercase tracking-wide text-cream/60 sm:text-xs">
+                          À vista
+                        </span>
+                      )}
                       <span className="font-display text-xl italic text-cream sm:text-4xl">
-                        {formatPrice(product.price)}
+                        {formatPrice(product.cashPrice ?? product.price)}
                       </span>
                     </div>
                     <p className="text-[0.65rem] text-cream/50 sm:mt-1 sm:text-xs">
-                      em até {product.installments}x de{" "}
-                      <span className="font-semibold text-cream">
-                        {installmentPriceFor(product)}
-                      </span>{" "}
-                      sem juros
+                      {product.cashPrice ? (
+                        <>
+                          ou{" "}
+                          <span className="font-semibold text-cream">
+                            {formatPrice(product.price)}
+                          </span>{" "}
+                          parcelado em até {product.installments}x
+                        </>
+                      ) : (
+                        <>parcelado em até {product.installments}x</>
+                      )}
                     </p>
 
                     {/* o que já vem no valor */}

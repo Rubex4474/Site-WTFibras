@@ -22,11 +22,6 @@ export function formatPrice(value: number) {
   });
 }
 
-// Valor de cada parcela, ex.: 10x de R$ 1.089,70
-export function installmentPriceFor(product: Product) {
-  return formatPrice(product.price / product.installments);
-}
-
 export function whatsappUrlFor(product: Product) {
   const text = encodeURIComponent(`Olá! Quero falar sobre o ${product.name}.`);
   return `${WHATSAPP_URL}&text=${text}`;
@@ -42,6 +37,9 @@ export type Product = {
   jets: number;
   price: number;
   originalPrice?: number;
+  // Preço à vista, quando a WT Fibras informou um (ex.: criativo da campanha).
+  // Não mostramos valor de parcela: não sabemos se o parcelamento tem juros.
+  cashPrice?: number;
   installments: number;
   tagline: string;
   description: string;
@@ -63,9 +61,10 @@ export const products: Product[] = [
     liters: 1750,
     dimensions: "2,40 x 2,20 x 0,95m",
     line: "Linha Basic",
-    // 10 jatos e 10x: conferidos no criativo da campanha de pronta entrega (dez/2026)
+    // 10 jatos, à vista e 10x: conferidos no criativo da pronta entrega (dez/2026)
     jets: 10,
     price: 10897,
+    cashPrice: 10500,
     installments: 10,
     tagline: "Clima de praia, todo dia",
     description:
@@ -87,7 +86,7 @@ export const products: Product[] = [
     line: "Linha Basic",
     jets: 8,
     price: 9497,
-    installments: 6,
+    installments: 10,
     tagline: "O clássico compacto",
     description:
       "O ponto de partida ideal para casais ou famílias pequenas. Formato enxuto que cabe em varandas e áreas compactas, sem abrir mão da potência de hidromassagem WT Fibras.",
@@ -111,7 +110,7 @@ export const products: Product[] = [
     jets: 10,
     price: 9699,
     originalPrice: 10977,
-    installments: 6,
+    installments: 10,
     tagline: "Equilíbrio em cada ângulo",
     description:
       "Linhas retas, proporções generosas e a versatilidade de encaixar em qualquer projeto. O modelo mais equilibrado da linha WT Fibras, entre espaço e praticidade.",
@@ -130,9 +129,9 @@ export const products: Product[] = [
     liters: 1690,
     dimensions: "2,10 x 2,10 x 1,00m",
     line: "Linha Relax",
-    jets: 20,
+    jets: 10,
     price: 10897,
-    installments: 6,
+    installments: 10,
     tagline: "A ilha particular",
     description:
       "Nosso topo de linha. Formato exclusivo pensado para cantos e áreas de destaque, com a profundidade e o acabamento da Linha Relax — para o grupo inteiro, sem pressa nenhuma.",

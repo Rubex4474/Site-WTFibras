@@ -6,7 +6,6 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import {
   type Product,
   formatPrice,
-  installmentPriceFor,
   whatsappUrlFor,
   includedItemsFor,
   FREE_SHIPPING_STATES_LABEL,
@@ -202,14 +201,27 @@ export function ProductVideoCard({
                       {formatPrice(product.originalPrice)}
                     </span>
                   )}
+                  {product.cashPrice && (
+                    <span className="text-[0.65rem] font-semibold uppercase tracking-wide text-brand-deep/50">
+                      À vista
+                    </span>
+                  )}
                   <span className="font-display text-2xl italic text-brand-deep">
-                    {formatPrice(product.price)}
+                    {formatPrice(product.cashPrice ?? product.price)}
                   </span>
                 </div>
                 <p className="mt-1 text-xs font-semibold text-brand-deep/70">
-                  em até {product.installments}x de{" "}
-                  <span className="text-brand-deep">{installmentPriceFor(product)}</span>{" "}
-                  sem juros
+                  {product.cashPrice ? (
+                    <>
+                      ou{" "}
+                      <span className="text-brand-deep">
+                        {formatPrice(product.price)}
+                      </span>{" "}
+                      parcelado em até {product.installments}x
+                    </>
+                  ) : (
+                    <>parcelado em até {product.installments}x</>
+                  )}
                 </p>
               </div>
 
