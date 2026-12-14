@@ -22,6 +22,11 @@ export function formatPrice(value: number) {
   });
 }
 
+// Valor de cada parcela, ex.: 10x de R$ 1.089,70
+export function installmentPriceFor(product: Product) {
+  return formatPrice(product.price / product.installments);
+}
+
 export function whatsappUrlFor(product: Product) {
   const text = encodeURIComponent(`Olá! Quero falar sobre o ${product.name}.`);
   return `${WHATSAPP_URL}&text=${text}`;
@@ -58,9 +63,10 @@ export const products: Product[] = [
     liters: 1750,
     dimensions: "2,40 x 2,20 x 0,95m",
     line: "Linha Basic",
-    jets: 20,
+    // 10 jatos e 10x: conferidos no criativo da campanha de pronta entrega (dez/2026)
+    jets: 10,
     price: 10897,
-    installments: 6,
+    installments: 10,
     tagline: "Clima de praia, todo dia",
     description:
       "Inspirado no verão carioca. Espaço de sobra para reunir os amigos, jatos distribuídos em toda a extensão e a sensação de estar em um resort particular — sem sair de casa.",

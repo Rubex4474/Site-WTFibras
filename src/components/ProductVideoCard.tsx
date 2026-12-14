@@ -6,6 +6,7 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import {
   type Product,
   formatPrice,
+  installmentPriceFor,
   whatsappUrlFor,
   includedItemsFor,
   FREE_SHIPPING_STATES_LABEL,
@@ -206,7 +207,9 @@ export function ProductVideoCard({
                   </span>
                 </div>
                 <p className="mt-1 text-xs font-semibold text-brand-deep/70">
-                  em até {product.installments}x sem juros
+                  em até {product.installments}x de{" "}
+                  <span className="text-brand-deep">{installmentPriceFor(product)}</span>{" "}
+                  sem juros
                 </p>
               </div>
 

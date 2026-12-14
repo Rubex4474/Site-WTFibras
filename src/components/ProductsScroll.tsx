@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import {
   products,
   formatPrice,
+  installmentPriceFor,
   includedItemsFor,
   FREE_SHIPPING_STATES_LABEL,
 } from "@/lib/products";
@@ -166,7 +167,11 @@ export function ProductsScroll() {
                       </span>
                     </div>
                     <p className="text-[0.65rem] text-cream/50 sm:mt-1 sm:text-xs">
-                      em até {product.installments}x sem juros
+                      em até {product.installments}x de{" "}
+                      <span className="font-semibold text-cream">
+                        {installmentPriceFor(product)}
+                      </span>{" "}
+                      sem juros
                     </p>
 
                     {/* o que já vem no valor */}
