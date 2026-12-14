@@ -85,7 +85,9 @@ export const products: Product[] = [
     dimensions: "1,70 x 1,60 x 0,80m",
     line: "Linha Basic",
     jets: 8,
-    price: 9497,
+    // preços passados pelo cliente para a pronta entrega (dez/2026)
+    price: 8997,
+    cashPrice: 8250,
     installments: 10,
     tagline: "O clássico compacto",
     description:
