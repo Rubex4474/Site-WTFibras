@@ -59,7 +59,7 @@ export const products: Product[] = [
     name: "Spa Copacabana",
     capacity: 7,
     liters: 1750,
-    dimensions: "2,40 x 2,20 x 0,95m",
+    dimensions: "2,20 x 2,40 x 0,90m",
     line: "Linha Basic",
     // 10 jatos, à vista e 10x: conferidos no criativo da pronta entrega (dez/2026)
     jets: 10,
@@ -108,8 +108,9 @@ export const products: Product[] = [
     dimensions: "2,00 x 2,00 x 0,90m",
     line: "Linha Basic",
     jets: 10,
-    price: 9699,
-    originalPrice: 10977,
+    // preços do criativo da pronta entrega (dez/2026)
+    price: 9467,
+    cashPrice: 8850,
     installments: 10,
     tagline: "Equilíbrio em cada ângulo",
     description:
@@ -127,10 +128,12 @@ export const products: Product[] = [
     name: "Spa Itaparica",
     capacity: 8,
     liters: 1690,
-    dimensions: "2,10 x 2,10 x 1,00m",
+    dimensions: "2,11 x 2,11 x 0,90m",
     line: "Linha Relax",
     jets: 10,
+    // preços do criativo da pronta entrega (dez/2026)
     price: 10897,
+    cashPrice: 10500,
     installments: 10,
     tagline: "A ilha particular",
     description:
