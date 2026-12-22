@@ -96,12 +96,19 @@ export function ProductVideoCard({
   product,
   variants,
   className,
+  expanded: expandedProp,
+  onToggle,
 }: {
   product: Product;
   variants?: Variants;
   className?: string;
+  // Controlado pelo grupo (ficha abre junto com o card vizinho no desktop)
+  expanded?: boolean;
+  onToggle?: () => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expandedLocal, setExpandedLocal] = useState(false);
+  const expanded = expandedProp ?? expandedLocal;
+  const toggle = onToggle ?? (() => setExpandedLocal((v) => !v));
   const [isPlaying, setIsPlaying] = useState(false);
   const shortName = shortNameFor(product);
   const included = includedItemsFor(product);
@@ -147,7 +154,7 @@ export function ProductVideoCard({
 
       <button
         type="button"
-        onClick={() => setExpanded((v) => !v)}
+        onClick={toggle}
         className="mt-3 flex items-center justify-center gap-1.5 self-center text-[0.68rem] font-semibold uppercase tracking-wide text-brand-deep/60 transition-colors hover:text-brand-deep"
       >
         {expanded ? "Fechar" : product.video ? "Vídeo e ficha técnica" : "Ficha técnica"}
@@ -319,6 +326,9 @@ export function ProductVideoCard({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* empurra o botão para o rodapé: cards da mesma linha ficam nivelados */}
+      <div className="flex-1" aria-hidden />
 
       <a
         href={whatsappUrlFor(product)}

@@ -21,6 +21,24 @@ export function ProductGroup({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const single = items.length === 1;
+  const [open, setOpen] = useState<Set<number>>(() => new Set());
+
+  // No desktop (grade de 2 colunas) a ficha abre/fecha junto com o card ao
+  // lado, para os dois da linha terem a mesma altura sem espaço vazio.
+  // No celular (carrossel) cada card abre sozinho.
+  const toggle = (i: number) => {
+    const grid =
+      !single && window.matchMedia("(min-width: 640px)").matches;
+    const row = grid ? [i - (i % 2), i - (i % 2) + 1] : [i];
+    setOpen((prev) => {
+      const next = new Set(prev);
+      const willOpen = !prev.has(i);
+      row
+        .filter((j) => j < items.length)
+        .forEach((j) => (willOpen ? next.add(j) : next.delete(j)));
+      return next;
+    });
+  };
 
   // Card ativo = o que está mais perto da borda esquerda (posição de snap)
   const handleScroll = () => {
@@ -69,15 +87,17 @@ export function ProductGroup({
         viewport={{ once: true, amount: 0.15 }}
         transition={{ staggerChildren: 0.1 }}
         className={cn(
-          "relative -mx-6 flex scroll-px-6 snap-x snap-mandatory items-start gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-auto sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-8",
+          "relative -mx-6 flex scroll-px-6 snap-x snap-mandatory items-start gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-auto sm:grid sm:items-stretch sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-8",
           single ? "sm:max-w-md sm:grid-cols-1" : "sm:max-w-4xl sm:grid-cols-2",
         )}
       >
-        {items.map((product) => (
+        {items.map((product, i) => (
           <ProductVideoCard
             key={product.slug}
             product={product}
             variants={variants}
+            expanded={open.has(i)}
+            onToggle={() => toggle(i)}
             className="w-[80%] shrink-0 snap-start sm:w-auto"
           />
         ))}
