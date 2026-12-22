@@ -23,19 +23,13 @@ export function ProductGroup({
   const single = items.length === 1;
   const [open, setOpen] = useState<Set<number>>(() => new Set());
 
-  // No desktop (grade de 2 colunas) a ficha abre/fecha junto com o card ao
-  // lado, para os dois da linha terem a mesma altura sem espaço vazio.
-  // No celular (carrossel) cada card abre sozinho.
+  // Cada card abre a própria ficha sozinho (pedido do cliente). A altura
+  // igual na linha vem da grade (items-stretch) + botão no rodapé do card.
   const toggle = (i: number) => {
-    const grid =
-      !single && window.matchMedia("(min-width: 640px)").matches;
-    const row = grid ? [i - (i % 2), i - (i % 2) + 1] : [i];
     setOpen((prev) => {
       const next = new Set(prev);
-      const willOpen = !prev.has(i);
-      row
-        .filter((j) => j < items.length)
-        .forEach((j) => (willOpen ? next.add(j) : next.delete(j)));
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
       return next;
     });
   };
