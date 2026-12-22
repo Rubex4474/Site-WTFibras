@@ -16,6 +16,10 @@ export function includedItemsFor(product: Product) {
 }
 
 // Nome curto usado no card, no botão e no evento da Meta (ex.: "Copacabana")
+export function capacityLabel(capacity: number) {
+  return capacity === 1 ? "1 pessoa" : `${capacity} pessoas`;
+}
+
 export function shortNameFor(product: Product) {
   return product.shortName ?? product.name.replace("Spa ", "");
 }
@@ -57,6 +61,9 @@ export type Product = {
   jets?: number;
   // Itens inclusos; sem este campo, vale INCLUDED_ITEMS (padrão dos spas)
   included?: string[];
+  // Configuração completa (lista da WT Fibras) e brindes, mostrados na ficha
+  equipment?: string[];
+  gifts?: string[];
   price: number;
   originalPrice?: number;
   // Preço à vista, quando a WT Fibras informou um (ex.: criativo da campanha).
@@ -175,13 +182,29 @@ export const products: Product[] = [
     article: "a",
     category: "banheira",
     line: "Banheira de hidromassagem",
-    included: [],
-    price: 4990,
+    capacity: 2,
+    liters: 300,
+    dimensions: "1,80 x 1,20 x 0,45m",
+    jets: 6,
+    // instalação não consta na configuração enviada pela WT Fibras
+    included: ["Aquecedor", "Cromoterapia"],
+    equipment: [
+      "6 jatos de hidromassagem",
+      "Sistema de aquecimento",
+      "Iluminação sensorial terapêutica em LED (cromoterapia)",
+      "Motor de alta performance",
+      "2 arejadores para amplificação dos jatos",
+      "Válvula de abastecimento e nível",
+      "Válvula de escoamento por gravidade",
+      "Ponto de sucção de fluxo contínuo",
+    ],
+    gifts: ["2 travesseiros anatômicos", "2 alças de apoio ergonômicas"],
+    price: 4999,
     cashPrice: 4690,
     installments: 10,
     tagline: "Hidromassagem para dois",
     description:
-      "Banheira de hidromassagem dupla, com dois encostos lado a lado. Chame no WhatsApp para receber medidas e a ficha técnica completa.",
+      "Banheira de hidromassagem dupla, com dois encostos lado a lado e 300 litros de capacidade. Acompanha travesseiros anatômicos e alças de apoio.",
     image: "/images/banheira-grecia-dupla.png",
     hasRealPhoto: true,
     color: "#4A5F8C",
@@ -194,13 +217,29 @@ export const products: Product[] = [
     shortName: "Ofurô Florida",
     category: "ofuro",
     line: "Ofurô",
-    included: [],
-    price: 6999,
+    capacity: 1,
+    liters: 360,
+    // três comprimentos disponíveis, mesma largura e altura
+    dimensions: "1,60, 1,80 ou 1,90 x 1,08 x 0,55m",
+    jets: 6,
+    equipment: [
+      "6 jatos de hidromassagem",
+      "Sistema de aquecimento",
+      "Iluminação sensorial terapêutica em LED (cromoterapia)",
+      "Motor de alta performance",
+      "2 arejadores para amplificação dos jatos",
+      "Válvula de abastecimento e nível",
+      "Válvula de escoamento por gravidade",
+      "Ponto de sucção de fluxo contínuo",
+      "Instalação inclusa",
+    ],
+    gifts: ["2 travesseiros anatômicos", "2 alças de apoio ergonômicas"],
+    price: 6999.9,
     cashPrice: 6697,
     installments: 10,
-    tagline: "Frente a frente",
+    tagline: "Imersão individual",
     description:
-      "Formato oval com encosto nas duas pontas, para relaxar frente a frente. Chame no WhatsApp para receber medidas e a ficha técnica completa.",
+      "Ofurô individual em formato oval, disponível em três comprimentos: 1,60, 1,80 ou 1,90m. Acompanha travesseiros anatômicos e alças de apoio.",
     image: "/images/ofuro-florida.png",
     hasRealPhoto: true,
     color: "#B0564A",

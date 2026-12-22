@@ -8,6 +8,7 @@ import {
   formatPrice,
   whatsappUrlFor,
   includedItemsFor,
+  capacityLabel,
   shortNameFor,
   FREE_SHIPPING_STATES_LABEL,
 } from "@/lib/products";
@@ -140,7 +141,7 @@ export function ProductVideoCard({
         {shortName}
       </p>
       <p className="text-center text-[0.68rem] uppercase tracking-wide text-brand-deep/50">
-        {product.capacity ? `${product.capacity} pessoas` : (product.line ?? "Spa")}
+        {product.capacity ? capacityLabel(product.capacity) : (product.line ?? "Spa")}
       </p>
 
       <button
@@ -233,7 +234,43 @@ export function ProductVideoCard({
                 </p>
               </div>
 
-              {included.length > 0 && (
+              {product.equipment && (
+                <div className="rounded-2xl bg-brand-deep/5 px-4 py-3">
+                  <p className="text-center text-[0.6rem] uppercase tracking-wide text-brand-deep/40">
+                    Equipamentos inclusos
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {product.equipment.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-1.5 text-xs font-semibold text-brand-deep/80"
+                      >
+                        <CheckIcon className="mt-px h-3.5 w-3.5 shrink-0" style={{ color: product.color }} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  {product.gifts && (
+                    <>
+                      <p className="mt-3 text-center text-[0.6rem] uppercase tracking-wide text-brand-deep/40">
+                        Brindes
+                      </p>
+                      <ul className="mt-2 space-y-1.5">
+                        {product.gifts.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-1.5 text-xs font-semibold text-brand-deep/80"
+                          >
+                            <CheckIcon className="mt-px h-3.5 w-3.5 shrink-0" style={{ color: product.color }} />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              )}
+              {!product.equipment && included.length > 0 && (
               <div className="rounded-2xl bg-brand-deep/5 px-4 py-3">
                 <p className="text-center text-[0.6rem] uppercase tracking-wide text-brand-deep/40">
                   Incluso no valor

@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import {
   CATEGORIES,
+  capacityLabel,
   products,
   formatPrice,
   includedItemsFor,
@@ -201,7 +202,8 @@ export function ProductsScroll() {
                           className="inline-flex h-6 items-center rounded-full px-3 text-[0.65rem] font-semibold uppercase tracking-wide text-brand-deep sm:h-9 sm:px-4 sm:text-xs"
                           style={{ backgroundColor: product.colorSoft }}
                         >
-                          Até {product.capacity} pessoas
+                          {product.capacity === 1 ? "" : "Até "}
+                          {capacityLabel(product.capacity)}
                         </span>
                       )}
                       <span className="text-[0.65rem] uppercase tracking-wide text-cream/50 sm:text-xs">
