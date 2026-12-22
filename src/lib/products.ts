@@ -12,7 +12,11 @@ export const INCLUDED_ITEMS = ["Aquecedor", "Cromoterapia", "Instalação"];
 
 export function includedItemsFor(product: Product) {
   const items = product.included ?? INCLUDED_ITEMS;
-  return product.jets ? [`${product.jets} jatos`, ...items] : items;
+  return product.jets ? [jetsLabel(product), ...items] : items;
+}
+
+export function jetsLabel(product: Product) {
+  return `${product.jets} ${product.jetType ?? "jatos"}`;
 }
 
 // Nome curto usado no card, no botão e no evento da Meta (ex.: "Copacabana")
@@ -59,6 +63,8 @@ export type Product = {
   dimensions?: string;
   line?: string;
   jets?: number;
+  // Tipo de jato quando não é o comum, ex.: "micro jatos"
+  jetType?: string;
   // Itens inclusos; sem este campo, vale INCLUDED_ITEMS (padrão dos spas)
   included?: string[];
   // Configuração completa (lista da WT Fibras) e brindes, mostrados na ficha
@@ -252,13 +258,32 @@ export const products: Product[] = [
     shortName: "Ofurô Star Duplo",
     category: "ofuro",
     line: "Ofurô",
-    included: [],
+    capacity: 2,
+    liters: 350,
+    dimensions: "1,50 x 0,80 x 0,80m",
+    jets: 10,
+    jetType: "micro jatos",
+    // instalação não consta na configuração enviada pela WT Fibras
+    included: ["Aquecedor digital", "Cromoterapia"],
+    equipment: [
+      "10 micro jatos",
+      "Motor de alta performance",
+      "2 travesseiros anatômicos",
+      "2 alças de apoio ergonômicas",
+      "2 arejadores para amplificação dos jatos",
+      "Válvula integrada de abastecimento e nível",
+      "Válvula de escoamento por gravidade",
+      "Ponto de sucção de fluxo contínuo",
+      "Sistema de aquecimento digital premium",
+      "Iluminação sensorial terapêutica em LED (2 pontos)",
+      "Deck de madeira ao redor com escadinha",
+    ],
     price: 8100,
     cashPrice: 7399,
     installments: 10,
     tagline: "O charme da madeira",
     description:
-      "Ofurô duplo com revestimento em madeira e escada de acesso. Chame no WhatsApp para receber medidas e a ficha técnica completa.",
+      "Ofurô para duas pessoas com deck de madeira ao redor e escadinha de acesso. São 350 litros e 10 micro jatos.",
     image: "/images/ofuro-star-duplo.png",
     hasRealPhoto: true,
     color: "#9A6A2F",

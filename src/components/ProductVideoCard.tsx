@@ -9,6 +9,7 @@ import {
   whatsappUrlFor,
   includedItemsFor,
   capacityLabel,
+  jetsLabel,
   shortNameFor,
   FREE_SHIPPING_STATES_LABEL,
 } from "@/lib/products";
@@ -87,7 +88,7 @@ function ChevronIcon({ className }: { className?: string }) {
 const specFields: { label: string; value: (p: Product) => string | undefined }[] = [
   { label: "Dimensões", value: (p) => p.dimensions },
   { label: "Capacidade", value: (p) => (p.liters ? `${p.liters} litros` : undefined) },
-  { label: "Jatos", value: (p) => (p.jets ? `${p.jets} jatos` : undefined) },
+  { label: "Jatos", value: (p) => (p.jets ? jetsLabel(p) : undefined) },
   { label: "Linha", value: (p) => p.line },
 ];
 
