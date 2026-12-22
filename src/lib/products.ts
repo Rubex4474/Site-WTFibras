@@ -16,7 +16,7 @@ export function includedItemsFor(product: Product) {
 }
 
 export function jetsLabel(product: Product) {
-  return `${product.jets} ${product.jetType ?? "jatos"}`;
+  return product.jetsText ?? `${product.jets} ${product.jetType ?? "jatos"}`;
 }
 
 // Nome curto usado no card, no botão e no evento da Meta (ex.: "Copacabana")
@@ -65,6 +65,8 @@ export type Product = {
   jets?: number;
   // Tipo de jato quando não é o comum, ex.: "micro jatos"
   jetType?: string;
+  // Texto livre quando há jatos de tipos diferentes
+  jetsText?: string;
   // Itens inclusos; sem este campo, vale INCLUDED_ITEMS (padrão dos spas)
   included?: string[];
   // Configuração completa (lista da WT Fibras) e brindes, mostrados na ficha
@@ -169,12 +171,33 @@ export const products: Product[] = [
     slug: "crystal",
     name: "Spa Crystal",
     category: "spa",
+    capacity: 6,
+    liters: 900,
+    dimensions: "1,90 x 1,90 x 0,90m",
+    jets: 12,
+    jetsText: "4 jatos + 8 micro jatos",
+    // a lista da WT Fibras traz "pré-instalação", não instalação inclusa
+    included: ["Aquecedor digital", "Cromoterapia"],
+    equipment: [
+      "4 jatos de hidromassagem",
+      "8 micro jatos",
+      "Sistema de aquecimento digital premium",
+      "Iluminação sensorial terapêutica em LED (cromoterapia)",
+      "Motor de alta performance",
+      "2 arejadores para amplificação dos jatos",
+      "Válvula de abastecimento e nível",
+      "Válvula de escoamento por gravidade",
+      "Ponto de sucção de fluxo contínuo",
+      "Infraestrutura integrada (pré-instalação dos maquinários)",
+    ],
+    gifts: ["6 travesseiros anatômicos", "2 alças de apoio ergonômicas"],
     price: 10699,
     cashPrice: 9899,
     installments: 10,
     tagline: "Água cristalina, todo dia",
     description:
-      "Spa de hidromassagem WT Fibras à pronta entrega. Chame no WhatsApp para receber fotos, medidas e a ficha técnica completa.",
+      "Spa para até 6 pessoas, com 900 litros, 4 jatos e 8 micro jatos. Acompanha 6 travesseiros anatômicos. Chame no WhatsApp para ver fotos do modelo.",
+    // Ainda sem foto própria: usa a do Itaparica marcada como ilustrativa
     image: "/images/spa-itaparica.png",
     hasRealPhoto: false,
     color: "#2E7FA8",
