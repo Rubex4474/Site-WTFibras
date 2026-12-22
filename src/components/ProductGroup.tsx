@@ -34,6 +34,12 @@ export function ProductGroup({
     });
   };
 
+  // Vizinho na grade de 2 colunas: 0-1, 2-3, 4-5...
+  const sameAsRowMate = (i: number) => {
+    const mate = i % 2 === 0 ? i + 1 : i - 1;
+    return mate < items.length && open.has(i) === open.has(mate);
+  };
+
   // Card ativo = o que está mais perto da borda esquerda (posição de snap)
   const handleScroll = () => {
     const el = scrollerRef.current;
@@ -81,7 +87,7 @@ export function ProductGroup({
         viewport={{ once: true, amount: 0.15 }}
         transition={{ staggerChildren: 0.1 }}
         className={cn(
-          "relative -mx-6 flex scroll-px-6 snap-x snap-mandatory items-start gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-auto sm:grid sm:items-stretch sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-8",
+          "relative -mx-6 flex scroll-px-6 snap-x snap-mandatory items-start gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-auto sm:grid sm:items-start sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-8",
           single ? "sm:max-w-md sm:grid-cols-1" : "sm:max-w-4xl sm:grid-cols-2",
         )}
       >
@@ -92,7 +98,12 @@ export function ProductGroup({
             variants={variants}
             expanded={open.has(i)}
             onToggle={() => toggle(i)}
-            className="w-[80%] shrink-0 snap-start sm:w-auto"
+            className={cn(
+              "w-[80%] shrink-0 snap-start sm:w-auto",
+              // desktop: mesma altura só quando o vizinho de linha está no
+              // mesmo estado (os dois abertos ou os dois fechados)
+              sameAsRowMate(i) && "sm:self-stretch",
+            )}
           />
         ))}
       </motion.div>
