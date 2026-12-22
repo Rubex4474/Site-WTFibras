@@ -1,4 +1,4 @@
-import type { Product } from "./products";
+import { shortNameFor, type Product } from "./products";
 
 declare global {
   interface Window {
@@ -20,7 +20,7 @@ export type MetaEventName =
 // Um evento por spa (ex.: "Lead Copacabana"), para comparar na Meta qual
 // modelo chama mais atenção.
 export function metaLeadEventFor(product: Product): MetaEventName {
-  return `Lead ${product.name.replace("Spa ", "")}`;
+  return `Lead ${shortNameFor(product)}`;
 }
 
 function sendToServer(

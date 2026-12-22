@@ -145,12 +145,14 @@ export function ProductsScroll() {
                       {product.name}
                     </h2>
                     <div className="mt-2 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-3">
-                      <span
-                        className="inline-flex h-6 items-center rounded-full px-3 text-[0.65rem] font-semibold uppercase tracking-wide text-brand-deep sm:h-9 sm:px-4 sm:text-xs"
-                        style={{ backgroundColor: product.colorSoft }}
-                      >
-                        Até {product.capacity} pessoas
-                      </span>
+                      {product.capacity && (
+                        <span
+                          className="inline-flex h-6 items-center rounded-full px-3 text-[0.65rem] font-semibold uppercase tracking-wide text-brand-deep sm:h-9 sm:px-4 sm:text-xs"
+                          style={{ backgroundColor: product.colorSoft }}
+                        >
+                          Até {product.capacity} pessoas
+                        </span>
+                      )}
                       <span className="text-[0.65rem] uppercase tracking-wide text-cream/50 sm:text-xs">
                         {product.line}
                       </span>
@@ -185,6 +187,7 @@ export function ProductsScroll() {
                     </p>
 
                     {/* o que já vem no valor */}
+                    {includedItemsFor(product).length > 0 && (
                     <ul className="mt-2 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                       {includedItemsFor(product).map((item) => (
                         <li
@@ -199,13 +202,18 @@ export function ProductsScroll() {
                         </li>
                       ))}
                     </ul>
+                    )}
 
                     <p className="mt-2 max-w-md font-body text-xs leading-snug text-cream/75 sm:mt-5 sm:text-[0.95rem] sm:leading-relaxed">
                       {product.description}
                     </p>
-                    <p className="mt-1 text-[0.65rem] text-cream/40 sm:mt-3 sm:text-xs">
-                      {product.dimensions} · {product.liters}L
-                    </p>
+                    {(product.dimensions || product.liters) && (
+                      <p className="mt-1 text-[0.65rem] text-cream/40 sm:mt-3 sm:text-xs">
+                        {[product.dimensions, product.liters && `${product.liters}L`]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    )}
 
                     <div
                       className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full border px-2 py-1 text-[0.6rem] sm:mt-4 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs"

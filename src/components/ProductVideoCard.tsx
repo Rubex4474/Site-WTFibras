@@ -8,6 +8,7 @@ import {
   formatPrice,
   whatsappUrlFor,
   includedItemsFor,
+  shortNameFor,
   FREE_SHIPPING_STATES_LABEL,
 } from "@/lib/products";
 import { cn } from "@/lib/utils";
@@ -82,10 +83,10 @@ function ChevronIcon({ className }: { className?: string }) {
   );
 }
 
-const specFields: { label: string; value: (p: Product) => string }[] = [
+const specFields: { label: string; value: (p: Product) => string | undefined }[] = [
   { label: "Dimensões", value: (p) => p.dimensions },
-  { label: "Capacidade", value: (p) => `${p.liters} litros` },
-  { label: "Jatos", value: (p) => `${p.jets} jatos` },
+  { label: "Capacidade", value: (p) => (p.liters ? `${p.liters} litros` : undefined) },
+  { label: "Jatos", value: (p) => (p.jets ? `${p.jets} jatos` : undefined) },
   { label: "Linha", value: (p) => p.line },
 ];
 
@@ -100,7 +101,9 @@ export function ProductVideoCard({
 }) {
   const [expanded, setExpanded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const shortName = product.name.replace("Spa ", "");
+  const shortName = shortNameFor(product);
+  const included = includedItemsFor(product);
+  const specs = specFields.filter((field) => field.value(product));
 
   return (
     <motion.div
@@ -126,13 +129,18 @@ export function ProductVideoCard({
           sizes="(max-width: 768px) 50vw, 30vw"
           className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
         />
+        {!product.hasRealPhoto && (
+          <span className="absolute bottom-2 right-2 rounded-full bg-brand-deep/60 px-2.5 py-1 text-[0.55rem] uppercase tracking-wide text-cream backdrop-blur-sm">
+            Imagem ilustrativa
+          </span>
+        )}
       </div>
 
       <p className="mt-4 text-center font-display text-xl italic text-brand-deep">
         {shortName}
       </p>
       <p className="text-center text-[0.68rem] uppercase tracking-wide text-brand-deep/50">
-        {product.capacity} pessoas
+        {product.capacity ? `${product.capacity} pessoas` : (product.line ?? "Spa")}
       </p>
 
       <button
@@ -225,12 +233,13 @@ export function ProductVideoCard({
                 </p>
               </div>
 
+              {included.length > 0 && (
               <div className="rounded-2xl bg-brand-deep/5 px-4 py-3">
                 <p className="text-center text-[0.6rem] uppercase tracking-wide text-brand-deep/40">
                   Incluso no valor
                 </p>
                 <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
-                  {includedItemsFor(product).map((item) => (
+                  {included.map((item) => (
                     <li
                       key={item}
                       className="flex items-center gap-1.5 text-xs font-semibold text-brand-deep/80"
@@ -241,6 +250,7 @@ export function ProductVideoCard({
                   ))}
                 </ul>
               </div>
+              )}
 
               <div
                 className="mx-auto flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold"
@@ -253,8 +263,9 @@ export function ProductVideoCard({
                 Frete grátis para {FREE_SHIPPING_STATES_LABEL}
               </div>
 
+              {specs.length > 0 && (
               <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5">
-                {specFields.map((field) => (
+                {specs.map((field) => (
                   <div key={field.label}>
                     <dt className="text-[0.6rem] uppercase tracking-wide text-brand-deep/40">
                       {field.label}
@@ -265,6 +276,7 @@ export function ProductVideoCard({
                   </div>
                 ))}
               </dl>
+              )}
             </div>
           </motion.div>
         )}
@@ -281,7 +293,7 @@ export function ProductVideoCard({
         className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#0F3D2E] px-4 py-2.5 text-sm font-semibold text-cream transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
       >
         <WhatsAppIcon className="h-4 w-4 shrink-0" />
-        Falar sobre o {shortName}
+        Falar sobre {product.article ?? "o"} {shortName}
       </a>
     </motion.div>
   );

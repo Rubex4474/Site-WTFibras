@@ -11,7 +11,13 @@ export const FREE_SHIPPING_STATES_LABEL = "MG, SP, RJ, PR, MT e SC";
 export const INCLUDED_ITEMS = ["Aquecedor", "Cromoterapia", "Instalação"];
 
 export function includedItemsFor(product: Product) {
-  return [`${product.jets} jatos`, ...INCLUDED_ITEMS];
+  const items = product.included ?? INCLUDED_ITEMS;
+  return product.jets ? [`${product.jets} jatos`, ...items] : items;
+}
+
+// Nome curto usado no card, no botão e no evento da Meta (ex.: "Copacabana")
+export function shortNameFor(product: Product) {
+  return product.shortName ?? product.name.replace("Spa ", "");
 }
 
 export function formatPrice(value: number) {
@@ -23,18 +29,27 @@ export function formatPrice(value: number) {
 }
 
 export function whatsappUrlFor(product: Product) {
-  const text = encodeURIComponent(`Olá! Quero falar sobre o ${product.name}.`);
+  const text = encodeURIComponent(
+    `Olá! Quero falar sobre ${product.article ?? "o"} ${product.name}.`,
+  );
   return `${WHATSAPP_URL}&text=${text}`;
 }
 
+// Campos opcionais ficam escondidos no site até a WT Fibras confirmar o dado
+// (ofurôs e banheira entraram em dez/2026 ainda sem ficha técnica).
 export type Product = {
   slug: string;
   name: string;
-  capacity: number;
-  liters: number;
-  dimensions: string;
-  line: string;
-  jets: number;
+  shortName?: string;
+  article?: "o" | "a";
+  category: "spa" | "banheira" | "ofuro";
+  capacity?: number;
+  liters?: number;
+  dimensions?: string;
+  line?: string;
+  jets?: number;
+  // Itens inclusos; sem este campo, vale INCLUDED_ITEMS (padrão dos spas)
+  included?: string[];
   price: number;
   originalPrice?: number;
   // Preço à vista, quando a WT Fibras informou um (ex.: criativo da campanha).
@@ -57,6 +72,7 @@ export const products: Product[] = [
   {
     slug: "copacabana",
     name: "Spa Copacabana",
+    category: "spa",
     capacity: 7,
     liters: 1750,
     dimensions: "2,20 x 2,40 x 0,90m",
@@ -80,6 +96,7 @@ export const products: Product[] = [
   {
     slug: "barcelona",
     name: "Spa Barcelona",
+    category: "spa",
     capacity: 4,
     liters: 700,
     dimensions: "1,70 x 1,60 x 0,80m",
@@ -105,6 +122,7 @@ export const products: Product[] = [
   {
     slug: "quadrado",
     name: "Spa Quadrado",
+    category: "spa",
     capacity: 5,
     liters: 1050,
     dimensions: "2,00 x 2,00 x 0,90m",
@@ -125,27 +143,80 @@ export const products: Product[] = [
     colorSoft: "#8FCBEA",
     colorDeep: "#022A42",
   },
+  // Spa Crystal entrou no lugar do Itaparica em 2026-12-22. Ainda sem foto
+  // própria: usa a do Itaparica marcada como "Imagem ilustrativa".
   {
-    slug: "itaparica",
-    name: "Spa Itaparica",
-    capacity: 8,
-    liters: 1690,
-    dimensions: "2,11 x 2,11 x 0,90m",
-    line: "Linha Relax",
-    jets: 10,
-    // preços do criativo da pronta entrega (dez/2026)
-    price: 10897,
-    cashPrice: 10500,
+    slug: "crystal",
+    name: "Spa Crystal",
+    category: "spa",
+    price: 10699,
+    cashPrice: 9899,
     installments: 10,
-    tagline: "A ilha particular",
+    tagline: "Água cristalina, todo dia",
     description:
-      "Nosso topo de linha. Formato exclusivo pensado para cantos e áreas de destaque, com a profundidade e o acabamento da Linha Relax — para o grupo inteiro, sem pressa nenhuma.",
+      "Spa de hidromassagem WT Fibras à pronta entrega. Chame no WhatsApp para receber fotos, medidas e a ficha técnica completa.",
     image: "/images/spa-itaparica.png",
+    hasRealPhoto: false,
+    color: "#2E7FA8",
+    colorSoft: "#A9E1F5",
+    colorDeep: "#0B2F45",
+  },
+  {
+    slug: "grecia-dupla",
+    name: "Banheira Grécia Dupla",
+    shortName: "Grécia Dupla",
+    article: "a",
+    category: "banheira",
+    line: "Banheira de hidromassagem",
+    included: [],
+    price: 4990,
+    cashPrice: 4690,
+    installments: 10,
+    tagline: "Hidromassagem para dois",
+    description:
+      "Banheira de hidromassagem dupla, com dois encostos lado a lado. Chame no WhatsApp para receber medidas e a ficha técnica completa.",
+    image: "/images/banheira-grecia-dupla.png",
     hasRealPhoto: true,
-    video: "/videos/spa-itaparica.mp4",
-    videoPoster: "/images/spa-itaparica-poster.jpg",
-    color: "#3B3178",
-    colorSoft: "#B8AEEA",
-    colorDeep: "#191540",
+    color: "#4A5F8C",
+    colorSoft: "#BFCBEB",
+    colorDeep: "#1A2340",
+  },
+  {
+    slug: "ofuro-florida",
+    name: "Ofurô Florida",
+    shortName: "Ofurô Florida",
+    category: "ofuro",
+    line: "Ofurô",
+    included: [],
+    price: 6999,
+    cashPrice: 6697,
+    installments: 10,
+    tagline: "Frente a frente",
+    description:
+      "Formato oval com encosto nas duas pontas, para relaxar frente a frente. Chame no WhatsApp para receber medidas e a ficha técnica completa.",
+    image: "/images/ofuro-florida.png",
+    hasRealPhoto: true,
+    color: "#B0564A",
+    colorSoft: "#F2C1B4",
+    colorDeep: "#431B16",
+  },
+  {
+    slug: "ofuro-star-duplo",
+    name: "Ofurô Star Duplo",
+    shortName: "Ofurô Star Duplo",
+    category: "ofuro",
+    line: "Ofurô",
+    included: [],
+    price: 8100,
+    cashPrice: 7399,
+    installments: 10,
+    tagline: "O charme da madeira",
+    description:
+      "Ofurô duplo com revestimento em madeira e escada de acesso. Chame no WhatsApp para receber medidas e a ficha técnica completa.",
+    image: "/images/ofuro-star-duplo.png",
+    hasRealPhoto: true,
+    color: "#9A6A2F",
+    colorSoft: "#EBCB97",
+    colorDeep: "#3A240C",
   },
 ];
