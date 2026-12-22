@@ -2,8 +2,14 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
+import {
+  CATEGORIES,
   products,
   formatPrice,
   includedItemsFor,
@@ -74,6 +80,42 @@ function windowFor(i: number) {
   };
 }
 
+// Opacidade do painel i num ponto do scroll (mesma curva do useTransform)
+function opacityAt(i: number, p: number) {
+  const { opacityIn: xs, opacityOut: ys } = windowFor(i);
+  if (p <= xs[0]) return ys[0];
+  for (let k = 1; k < xs.length; k++) {
+    if (p <= xs[k]) {
+      return ys[k - 1] + ((ys[k] - ys[k - 1]) * (p - xs[k - 1])) / (xs[k] - xs[k - 1]);
+    }
+  }
+  return ys[ys.length - 1];
+}
+
+// Título da categoria (Spas / Banheiras / Ofurôs): fica visível enquanto
+// qualquer produto dela está na tela, então não pisca entre spas seguidos
+function CategoryLabel({
+  category,
+  label,
+  progress,
+}: {
+  category: string;
+  label: string;
+  progress: MotionValue<number>;
+}) {
+  const idxs = products
+    .map((p, i) => (p.category === category ? i : -1))
+    .filter((i) => i >= 0);
+  const opacity = useTransform(progress, (v) =>
+    Math.max(...idxs.map((i) => opacityAt(i, v))),
+  );
+  return (
+    <motion.span style={{ opacity }} className="absolute inset-x-0 top-0">
+      {label}
+    </motion.span>
+  );
+}
+
 export function ProductsScroll() {
   const wrapperRef = useRef<HTMLElement>(null);
 
@@ -113,9 +155,18 @@ export function ProductsScroll() {
         <div className="noise-overlay" aria-hidden />
 
         <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pt-14 sm:pt-0 md:px-10">
-          <span className="mb-3 text-[0.68rem] font-semibold uppercase tracking-widest2 text-cream/50 sm:mb-8">
-            Linha WT Fibras
-          </span>
+          <div className="relative mb-3 h-4 text-[0.7rem] font-semibold uppercase tracking-widest2 text-cream/70 sm:mb-8 sm:h-5 sm:text-xs">
+            {CATEGORIES.filter((c) => products.some((p) => p.category === c.id)).map(
+              (c) => (
+                <CategoryLabel
+                  key={c.id}
+                  category={c.id}
+                  label={c.label}
+                  progress={scrollYProgress}
+                />
+              ),
+            )}
+          </div>
 
           <div className="grid items-center gap-2 sm:gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-12">
             {/* Coluna de texto — pilha de painéis por produto */}

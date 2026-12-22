@@ -35,6 +35,13 @@ export function whatsappUrlFor(product: Product) {
   return `${WHATSAPP_URL}&text=${text}`;
 }
 
+// Subdivisões do site, nesta ordem, na apresentação e no catálogo
+export const CATEGORIES = [
+  { id: "spa", label: "Spas de hidromassagem" },
+  { id: "banheira", label: "Banheiras" },
+  { id: "ofuro", label: "Ofurôs" },
+] as const;
+
 // Campos opcionais ficam escondidos no site até a WT Fibras confirmar o dado
 // (ofurôs e banheira entraram em dez/2026 ainda sem ficha técnica).
 export type Product = {
