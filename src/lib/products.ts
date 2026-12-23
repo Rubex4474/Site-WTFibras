@@ -198,6 +198,8 @@ export const products: Product[] = [
       "Spa para até 6 pessoas, com 900 litros, 4 jatos e 8 micro jatos. Acompanha 6 travesseiros anatômicos.",
     image: "/images/spa-crystal.png",
     hasRealPhoto: true,
+    video: "/videos/spa-crystal.mp4",
+    videoPoster: "/images/spa-crystal-poster.jpg",
     color: "#2E7FA8",
     colorSoft: "#A9E1F5",
     colorDeep: "#0B2F45",
