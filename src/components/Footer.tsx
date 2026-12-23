@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FooterWhatsAppLink } from "./FooterWhatsAppLink";
 
 const INSTAGRAM_URL = "https://www.instagram.com/wtfibras_/";
@@ -67,6 +68,13 @@ export function Footer() {
         <p className="mx-auto max-w-4xl px-6 py-6 text-center text-xs leading-relaxed text-cream/40">
           © {new Date().getFullYear()} WTFIBRAS LTDA · CNPJ 40.389.752/0001-00
           · Todos os direitos reservados · Feito por Stockmann Company
+          {" · "}
+          <Link
+            href="/politica-de-privacidade"
+            className="underline-offset-4 transition-colors hover:text-cream/70 hover:underline"
+          >
+            Política de Privacidade
+          </Link>
         </p>
       </div>
     </footer>
