@@ -175,8 +175,7 @@ export const products: Product[] = [
     dimensions: "1,90 x 1,90 x 0,90m",
     jets: 12,
     jetsText: "4 jatos + 8 micro jatos",
-    // a lista da WT Fibras traz "pré-instalação", não instalação inclusa
-    included: ["Aquecedor digital", "Cromoterapia"],
+    included: ["Aquecedor digital", "Cromoterapia", "Instalação"],
     equipment: [
       "4 jatos de hidromassagem",
       "8 micro jatos",
@@ -188,6 +187,7 @@ export const products: Product[] = [
       "Válvula de escoamento por gravidade",
       "Ponto de sucção de fluxo contínuo",
       "Infraestrutura integrada (pré-instalação dos maquinários)",
+      "Instalação inclusa",
     ],
     gifts: ["6 travesseiros anatômicos", "2 alças de apoio ergonômicas"],
     price: 10699,
@@ -215,7 +215,7 @@ export const products: Product[] = [
     liters: 300,
     dimensions: "1,80 x 1,20 x 0,45m",
     jets: 6,
-    // instalação não consta na configuração enviada pela WT Fibras
+    // instalação não inclusa na banheira (confirmado pelo cliente)
     included: ["Aquecedor", "Cromoterapia"],
     equipment: [
       "6 jatos de hidromassagem",
@@ -290,8 +290,7 @@ export const products: Product[] = [
     dimensions: "1,50 x 0,80 x 0,80m",
     jets: 10,
     jetType: "micro jatos",
-    // instalação não consta na configuração enviada pela WT Fibras
-    included: ["Aquecedor digital", "Cromoterapia"],
+    included: ["Aquecedor digital", "Cromoterapia", "Instalação"],
     equipment: [
       "10 micro jatos",
       "Motor de alta performance",
@@ -304,6 +303,7 @@ export const products: Product[] = [
       "Sistema de aquecimento digital premium",
       "Iluminação sensorial terapêutica em LED (2 pontos)",
       "Deck de madeira ao redor com escadinha",
+      "Instalação inclusa",
     ],
     price: 8100,
     cashPrice: 7399,
