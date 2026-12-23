@@ -165,8 +165,7 @@ export const products: Product[] = [
     colorSoft: "#8FCBEA",
     colorDeep: "#022A42",
   },
-  // Spa Crystal entrou no lugar do Itaparica em 2026-12-22. Ainda sem foto
-  // própria: usa a do Itaparica marcada como "Imagem ilustrativa".
+  // Spa Crystal entrou no lugar do Itaparica em 2026-12-22
   {
     slug: "crystal",
     name: "Spa Crystal",
@@ -196,10 +195,9 @@ export const products: Product[] = [
     installments: 10,
     tagline: "Água cristalina, todo dia",
     description:
-      "Spa para até 6 pessoas, com 900 litros, 4 jatos e 8 micro jatos. Acompanha 6 travesseiros anatômicos. Chame no WhatsApp para ver fotos do modelo.",
-    // Ainda sem foto própria: usa a do Itaparica marcada como ilustrativa
-    image: "/images/spa-itaparica.png",
-    hasRealPhoto: false,
+      "Spa para até 6 pessoas, com 900 litros, 4 jatos e 8 micro jatos. Acompanha 6 travesseiros anatômicos.",
+    image: "/images/spa-crystal.png",
+    hasRealPhoto: true,
     color: "#2E7FA8",
     colorSoft: "#A9E1F5",
     colorDeep: "#0B2F45",
